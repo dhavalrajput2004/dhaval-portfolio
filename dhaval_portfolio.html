@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dhaval Rajput — Next-Gen Developer Portfolio</title>
+  <meta name="description" content="Dhaval Rajput — Developer portfolio showcasing vibecoded apps, Google Play releases including KŌTO, and open-source projects." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Space Grotesk', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            obsidian: '#030712',
+            surface: '#0b1120',
+          },
+          animation: {
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'float': 'float 6s ease-in-out infinite',
+            'shimmer': 'shimmer 6s linear infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-8px)' },
+            },
+            shimmer: {
+              '0%': { backgroundPosition: '0% 50%' },
+              '50%': { backgroundPosition: '100% 50%' },
+              '100%': { backgroundPosition: '0% 50%' },
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-base: #030712;
+      --accent-indigo: #6366f1;
+      --accent-violet: #a855f7;
+      --accent-cyan: #22d3ee;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-base);
+    }
+
+    section[id], header[id] {
+      scroll-margin-top: 6rem;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: #cbd5e1;
+      overflow-x: hidden;
+    }
+
+    /* Ambient Mesh & Grid */
+    .bg-grid-pattern {
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 45%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 45%, transparent 100%);
+    }
+
+    .aurora-blob {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(110px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.28;
+    }
+
+    /* Glass & Spotlight Cards */
+    .glass-nav {
+      background: rgba(9, 14, 28, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      box-shadow: 0 12px 36px -8px rgba(0, 0, 0, 0.55);
+    }
+
+    .spotlight-card {
+      position: relative;
+      background: linear-gradient(160deg, rgba(15, 23, 42, 0.72) 0%, rgba(7, 11, 23, 0.85) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+      overflow: hidden;
+    }
+
+    .spotlight-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        480px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(99, 102, 241, 0.16),
+        transparent 60%
+      );
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .spotlight-card:hover::before {
+      opacity: 1;
+    }
+
+    .spotlight-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(129, 140, 248, 0.38);
+      box-shadow: 0 24px 48px -16px rgba(79, 70, 229, 0.28);
+    }
+
+    .spotlight-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .featured-koto-card {
+      background: linear-gradient(135deg, rgba(24, 24, 48, 0.88) 0%, rgba(12, 19, 38, 0.92) 55%, rgba(19, 14, 42, 0.9) 100%);
+      border: 1px solid rgba(129, 140, 248, 0.32);
+      box-shadow: 0 20px 55px -20px rgba(99, 102, 241, 0.32);
+    }
+
+    .featured-koto-card::before {
+      background: radial-gradient(
+        600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(56, 189, 248, 0.16),
+        rgba(168, 85, 247, 0.1) 35%,
+        transparent 68%
+      );
+    }
+
+    /* Kinetic Gradient Text */
+    .gradient-text {
+      background: linear-gradient(120deg, #818cf8 0%, #c084fc 35%, #38bdf8 70%, #818cf8 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 7s linear infinite;
+    }
+
+    .btn-nextgen {
+      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 55%, #0ea5e9 100%);
+      background-size: 160% 160%;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background-position 0.3s ease;
+    }
+
+    .btn-nextgen:hover {
+      transform: translateY(-1px);
+      background-position: 100% 50%;
+      box-shadow: 0 10px 26px -6px rgba(99, 102, 241, 0.55);
+    }
+
+    .btn-ghost {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      transition: all 0.2s ease;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(30, 41, 59, 0.85);
+      border-color: rgba(148, 163, 184, 0.42);
+      color: #ffffff;
+    }
+
+    /* Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #030712; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
+
+    /* Tone Preview Pills inside KOTO Showcase */
+    @keyframes slamPop {
+      0% { transform: scale(1.18); }
+      60% { transform: scale(0.95); }
+      100% { transform: scale(1); }
+    }
+    .anim-slam { animation: slamPop 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+  </style>
+</head>
+<body class="font-sans text-slate-300 antialiased min-h-screen selection:bg-indigo-500/30 selection:text-indigo-200">
+
+  <!-- Interactive Neural Background Canvas -->
+  <canvas id="bgCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0" aria-hidden="true"></canvas>
+
+  <!-- Subtle Grid & Aurora Layers -->
+  <div class="fixed inset-0 bg-grid-pattern pointer-events-none z-0" aria-hidden="true"></div>
+  <div class="aurora-blob w-[420px] h-[420px] bg-indigo-600 -top-40 left-1/4" aria-hidden="true"></div>
+  <div class="aurora-blob w-[380px] h-[380px] bg-cyan-500 top-1/3 -right-32" aria-hidden="true"></div>
+  <div class="aurora-blob w-[340px] h-[340px] bg-fuchsia-600 bottom-0 -left-24" aria-hidden="true"></div>
+
+  <!-- Floating Pill Navigation -->
+  <header class="fixed top-4 inset-x-0 z-50 px-4">
+    <nav class="max-w-5xl mx-auto glass-nav rounded-2xl px-4 sm:px-5 h-14 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-2.5 group shrink-0">
+        <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-500 via-violet-500 to-cyan-400 flex items-center justify-center font-display font-bold text-white text-sm shadow-lg shadow-indigo-500/25 group-hover:scale-105 transition-transform">
+          DR
+        </span>
+        <span class="font-display font-semibold text-white tracking-tight text-sm sm:text-base">Dhaval Rajput</span>
+      </a>
+
+      <!-- Desktop Links -->
+      <div class="hidden md:flex items-center gap-1 text-sm font-medium">
+        <a href="#projects" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 transition-colors">Projects</a>
+        <a href="#about" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 transition-colors">About</a>
+        <a href="#terminal" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 transition-colors">Terminal</a>
+        <a href="#contact" class="px-3 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 transition-colors">Contact</a>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2">
+        <button id="openCmdBtn" type="button"
+                class="btn-ghost px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-medium text-slate-300 flex items-center gap-2"
+                aria-label="Open command palette">
+          <svg class="w-3.5 h-3.5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/>
+          </svg>
+          <span class="hidden sm:inline">Search</span>
+          <kbd class="hidden sm:inline-block font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-800/90 text-slate-400 border border-slate-700">⌘K</kbd>
+        </button>
+
+        <a href="https://github.com/dhavalrajput2004" target="_blank" rel="noopener noreferrer"
+           class="btn-ghost p-2 rounded-xl text-slate-300 hover:text-white" aria-label="GitHub Profile">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        </a>
+
+        <button id="mobileMenuBtn" type="button"
+                class="md:hidden btn-ghost p-2 rounded-xl text-slate-300" aria-label="Toggle menu" aria-expanded="false">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobileMenu" class="hidden md:hidden max-w-5xl mx-auto mt-2 glass-nav rounded-2xl p-3 flex flex-col gap-1 text-sm font-medium">
+      <a href="#projects" class="mobile-nav-link px-3 py-2 rounded-xl hover:bg-white/5 text-slate-200">Projects</a>
+      <a href="#about" class="mobile-nav-link px-3 py-2 rounded-xl hover:bg-white/5 text-slate-200">About &amp; Stack</a>
+      <a href="#terminal" class="mobile-nav-link px-3 py-2 rounded-xl hover:bg-white/5 text-slate-200">Interactive Terminal</a>
+      <a href="#contact" class="mobile-nav-link px-3 py-2 rounded-xl hover:bg-white/5 text-slate-200">Contact</a>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+    <!-- Hero Section -->
+    <section id="top" class="pt-32 sm:pt-36 pb-16 px-5">
+      <div class="max-w-5xl mx-auto">
+        <div class="grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7">
+            <!-- Status Pill -->
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-400/25 text-xs font-medium text-indigo-300 mb-6">
+              <span class="relative flex h-2 w-2">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+              </span>
+              <span>New on Google Play · KŌTO Chat App is live</span>
+            </div>
+
+            <h1 class="font-display text-4xl sm:text-5xl md:text-6xl font-bold text-white tracking-tight leading-[1.08]">
+              Dhaval Rajput
+            </h1>
+
+            <p class="mt-5 text-xl sm:text-2xl text-slate-300 leading-relaxed max-w-xl">
+              I build <span class="gradient-text font-semibold">vibecoded</span> apps &amp; ship them live across Android and the web.
+            </p>
+
+            <p class="mt-4 text-sm sm:text-base text-slate-400 max-w-lg leading-relaxed">
+              Full-stack experiments, tactile mobile apps, browser games, and open-source tools — published on Google Play, deployed on Vercel, and living on GitHub.
+            </p>
+
+            <!-- Hero CTAs -->
+            <div class="mt-8 flex flex-wrap items-center gap-3">
+              <a href="https://play.google.com/store/apps/details?id=com.aistudio.kotochat.xkvqmr" target="_blank" rel="noopener noreferrer"
+                 class="btn-nextgen text-white font-medium px-5 py-3 rounded-xl text-sm inline-flex items-center gap-2">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 01-.61-.92V2.734a1 1 0 01.609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 010 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/></svg>
+                Try KŌTO on Play Store
+              </a>
+              <a href="#projects" class="btn-ghost text-slate-200 font-medium px-5 py-3 rounded-xl text-sm inline-flex items-center gap-2">
+                Explore Projects
+                <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+              </a>
+              <button id="toggleMotionBtn" type="button"
+                      class="btn-ghost text-slate-400 hover:text-white px-3.5 py-3 rounded-xl text-xs font-mono inline-flex items-center gap-1.5"
+                      title="Toggle background neural mesh">
+                <span id="motionDot" class="w-2 h-2 rounded-full bg-cyan-400"></span>
+                <span id="motionLabel">FX: ON</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Column: Live Interactive KOTO Mini-Preview Card -->
+          <div class="lg:col-span-5">
+            <div class="spotlight-card featured-koto-card rounded-3xl p-5 sm:p-6">
+              <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-indigo-500 via-purple-500 to-cyan-400 flex items-center justify-center text-white font-display font-bold text-base shadow-lg shadow-indigo-500/30">
+                    K
+                  </div>
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <span class="font-display font-bold text-white text-base tracking-tight">KŌTO</span>
+                      <span class="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">New Release</span>
+                    </div>
+                    <p class="text-xs text-slate-400">Art-crafted hangout chat · Android</p>
+                  </div>
+                </div>
+                <a href="https://play.google.com/store/apps/details?id=com.aistudio.kotochat.xkvqmr" target="_blank" rel="noopener noreferrer"
+                   class="text-xs font-medium text-cyan-300 hover:text-cyan-200 inline-flex items-center gap-1">
+                  Install
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                </a>
+              </div>
+
+              <!-- Interactive Send Tone Sandbox -->
+              <div class="rounded-2xl bg-slate-950/75 border border-slate-800/90 p-4 mb-4">
+                <div class="flex items-center justify-between text-[11px] font-mono text-slate-500 mb-3">
+                  <span>INTERACTIVE TONE PREVIEW</span>
+                  <span id="kotoToneStatus" class="text-indigo-400">Normal</span>
+                </div>
+                <div class="min-h-[68px] flex items-center justify-center rounded-xl bg-slate-900/70 border border-slate-800/80 px-4 py-3 text-center">
+                  <p id="kotoPreviewMsg" class="text-sm sm:text-base text-slate-100 font-medium transition-all duration-300">
+                    "Meet at 7? Bring the good playlist."
+                  </p>
+                </div>
+                <div class="grid grid-cols-4 gap-1.5 mt-3" id="kotoToneButtons">
+                  <button type="button" data-tone="Normal" class="koto-tone-btn px-2 py-1.5 rounded-lg text-xs font-medium bg-indigo-500/20 text-indigo-200 border border-indigo-400/40 transition-all">Normal</button>
+                  <button type="button" data-tone="Slam" class="koto-tone-btn px-2 py-1.5 rounded-lg text-xs font-medium bg-slate-800/70 text-slate-400 border border-slate-700/70 hover:text-white transition-all">Slam</button>
+                  <button type="button" data-tone="Whisper" class="koto-tone-btn px-2 py-1.5 rounded-lg text-xs font-medium bg-slate-800/70 text-slate-400 border border-slate-700/70 hover:text-white transition-all">Whisper</button>
+                  <button type="button" data-tone="Resonate" class="koto-tone-btn px-2 py-1.5 rounded-lg text-xs font-medium bg-slate-800/70 text-slate-400 border border-slate-700/70 hover:text-white transition-all">Resonate</button>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap gap-1.5 text-[11px] text-slate-300">
+                <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10">Touch Auras</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10">Time Chapters</span>
+                <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10">Synced Audio</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Metrics Strip -->
+        <div class="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+          <div class="spotlight-card rounded-2xl p-4 sm:p-5">
+            <div id="statTotal" class="font-display text-2xl sm:text-3xl font-bold text-white">10</div>
+            <div class="text-xs text-slate-400 mt-1">Shipped Projects</div>
+          </div>
+          <div class="spotlight-card rounded-2xl p-4 sm:p-5">
+            <div id="statPlayStore" class="font-display text-2xl sm:text-3xl font-bold text-emerald-400">3</div>
+            <div class="text-xs text-slate-400 mt-1">Live on Google Play</div>
+          </div>
+          <div class="spotlight-card rounded-2xl p-4 sm:p-5">
+            <div id="statVercel" class="font-display text-2xl sm:text-3xl font-bold text-cyan-400">4</div>
+            <div class="text-xs text-slate-400 mt-1">Live Vercel Demos</div>
+          </div>
+          <div class="spotlight-card rounded-2xl p-4 sm:p-5">
+            <div class="font-display text-2xl sm:text-3xl font-bold text-indigo-400">100%</div>
+            <div class="text-xs text-slate-400 mt-1">Built &amp; Shipped Live</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-16 px-5">
+      <div class="max-w-5xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest text-indigo-400 mb-2">// Shipped Work</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">Projects</h2>
+            <p class="text-slate-400 text-sm mt-1">Apps on Google Play · Live demos on Vercel · Source on GitHub</p>
+          </div>
+
+          <!-- Search Input -->
+          <div class="relative w-full md:w-64">
+            <svg class="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/>
+            </svg>
+            <input id="projectSearch" type="text" placeholder="Filter by name or tech..."
+                   class="w-full pl-10 pr-8 py-2 rounded-xl bg-slate-900/80 border border-slate-800 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition-colors" />
+            <button id="clearSearchBtn" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-500 hover:text-white text-xs px-1" aria-label="Clear search">✕</button>
+          </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-8">
+          <div id="filterBar" class="flex flex-wrap gap-2">
+            <button type="button" data-filter="all" class="filter-pill px-3.5 py-1.5 rounded-xl text-xs font-medium bg-indigo-500/20 text-indigo-200 border border-indigo-400/40 transition-all">All Projects</button>
+            <button type="button" data-filter="playstore" class="filter-pill px-3.5 py-1.5 rounded-xl text-xs font-medium bg-slate-900/70 text-slate-400 border border-slate-800 hover:text-white transition-all">Google Play</button>
+            <button type="button" data-filter="web" class="filter-pill px-3.5 py-1.5 rounded-xl text-xs font-medium bg-slate-900/70 text-slate-400 border border-slate-800 hover:text-white transition-all">Web Apps</button>
+            <button type="button" data-filter="games" class="filter-pill px-3.5 py-1.5 rounded-xl text-xs font-medium bg-slate-900/70 text-slate-400 border border-slate-800 hover:text-white transition-all">Games</button>
+            <button type="button" data-filter="ai-mobile" class="filter-pill px-3.5 py-1.5 rounded-xl text-xs font-medium bg-slate-900/70 text-slate-400 border border-slate-800 hover:text-white transition-all">AI &amp; Mobile</button>
+          </div>
+          <span id="projectCount" class="font-mono text-xs text-slate-500">Showing 10 of 10</span>
+        </div>
+
+        <!-- Projects Grid (Rendered Dynamically) -->
+        <div id="projectsGrid" class="grid sm:grid-cols-2 gap-5"></div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden spotlight-card rounded-2xl p-10 text-center">
+          <p class="text-white font-display font-semibold text-lg">No matching projects found</p>
+          <p class="text-slate-400 text-sm mt-1">Try a different keyword or reset the active filter.</p>
+          <button id="resetFiltersBtn" type="button" class="mt-4 btn-nextgen text-white text-xs font-medium px-4 py-2 rounded-xl">Reset Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bento About & Tech Stack -->
+    <section id="about" class="py-16 px-5">
+      <div class="max-w-5xl mx-auto">
+        <p class="font-mono text-xs uppercase tracking-widest text-indigo-400 mb-2">// Architecture &amp; Craft</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight mb-8">About &amp; Stack</h2>
+
+        <div class="grid md:grid-cols-12 gap-5">
+          <!-- Bio Card -->
+          <div class="md:col-span-7 spotlight-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+              <h3 class="font-display text-xl font-semibold text-white mb-3">Fast iteration, real products.</h3>
+              <p class="text-slate-300 leading-relaxed text-sm sm:text-base">
+                I love turning ideas into working products fast. Most of my projects start as experiments —
+                a little UI polish, some realtime magic, tactile mobile mechanics, or AI, then shipped live to Google Play or Vercel so anyone can try them.
+              </p>
+              <p class="text-slate-400 mt-4 leading-relaxed text-sm sm:text-base">
+                Stack I reach for: <strong class="text-slate-100">React / Vue 3 / TypeScript</strong>, Flutter, Android (Kotlin &amp; Java), Vite, and whatever makes the idea click. Always open to collabs and feedback.
+              </p>
+            </div>
+            <div class="mt-6 pt-5 border-t border-slate-800/80 flex flex-wrap items-center gap-4 text-xs font-mono text-slate-400">
+              <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-indigo-400"></span>Play Store Publisher</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-cyan-400"></span>Vercel Deployments</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>Open Source Builder</span>
+            </div>
+          </div>
+
+          <!-- Interactive Tech Matrix -->
+          <div class="md:col-span-5 spotlight-card rounded-3xl p-6 sm:p-8">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-display text-lg font-semibold text-white">Interactive Stack</h3>
+              <span class="text-[11px] font-mono text-slate-500">Click to filter</span>
+            </div>
+            <p class="text-xs text-slate-400 mb-4">Select any technology below to filter matching projects.</p>
+            <div id="stackMatrix" class="flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Developer Terminal -->
+    <section id="terminal" class="py-12 px-5">
+      <div class="max-w-5xl mx-auto">
+        <div class="spotlight-card rounded-3xl overflow-hidden border border-slate-800">
+          <!-- Terminal Top Bar -->
+          <div class="bg-slate-900/90 border-b border-slate-800 px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+              <span class="w-3 h-3 rounded-full bg-amber-400/80"></span>
+              <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+              <span class="ml-2 font-mono text-xs text-slate-400">dhaval@nextgen-portfolio ~ %</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-cmd="help" class="term-chip font-mono text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 hover:bg-indigo-500/20 hover:text-indigo-300 transition-colors">help</button>
+              <button type="button" data-cmd="koto" class="term-chip font-mono text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 hover:bg-indigo-500/20 hover:text-indigo-300 transition-colors">koto</button>
+              <button type="button" data-cmd="apps" class="term-chip font-mono text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 hover:bg-indigo-500/20 hover:text-indigo-300 transition-colors">apps</button>
+              <button type="button" data-cmd="contact" class="term-chip font-mono text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 hover:bg-indigo-500/20 hover:text-indigo-300 transition-colors">contact</button>
+              <button type="button" data-cmd="clear" class="term-chip font-mono text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-400 hover:text-white transition-colors">clear</button>
+            </div>
+          </div>
+
+          <!-- Terminal Output -->
+          <div id="termOutput" class="p-5 font-mono text-xs sm:text-sm space-y-2 max-h-64 overflow-y-auto bg-slate-950/80">
+            <div class="text-slate-400">Welcome to Dhaval's interactive shell. Click a command above or type <span class="text-cyan-400">help</span>, <span class="text-cyan-400">koto</span>, <span class="text-cyan-400">apps</span>, or <span class="text-cyan-400">whoami</span>.</div>
+          </div>
+
+          <!-- Terminal Input -->
+          <form id="termForm" class="flex items-center gap-2 px-5 py-3 bg-slate-950 border-t border-slate-800/80">
+            <span class="font-mono text-xs sm:text-sm text-indigo-400 shrink-0">❯</span>
+            <input id="termInput" type="text" autocomplete="off" spellcheck="false"
+                   placeholder="Type a command (e.g. koto, apps, whoami, contact)..."
+                   class="w-full bg-transparent font-mono text-xs sm:text-sm text-white placeholder-slate-600 focus:outline-none" />
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 px-5 pb-24">
+      <div class="max-w-5xl mx-auto">
+        <div class="spotlight-card featured-koto-card rounded-3xl p-8 sm:p-12 text-center">
+          <p class="font-mono text-xs uppercase tracking-widest text-cyan-400 mb-3">// Open for Collabs</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mb-3">Let's build something next-gen</h2>
+          <p class="text-slate-400 max-w-md mx-auto text-sm sm:text-base mb-8">
+            Got an app idea, feedback on KŌTO, or just want to say hi? Reach out anytime.
+          </p>
+          <div class="flex flex-wrap justify-center gap-3">
+            <a href="https://github.com/dhavalrajput2004" target="_blank" rel="noopener noreferrer"
+               class="btn-nextgen text-white font-medium px-6 py-3 rounded-xl text-sm inline-flex items-center gap-2">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+              GitHub
+            </a>
+            <a href="mailto:dhavalrajput2004@gmail.com"
+               class="btn-ghost text-slate-200 font-medium px-6 py-3 rounded-xl text-sm inline-flex items-center gap-2">
+              <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              Email Me
+            </a>
+            <button id="copyEmailBtn" type="button"
+                    class="btn-ghost text-slate-300 font-mono px-5 py-3 rounded-xl text-xs inline-flex items-center gap-2">
+              <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+              Copy Email
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t border-slate-800/80 py-7 px-5">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm text-slate-500">
+      <p>© 2026 Dhaval Rajput. Built with vibes.</p>
+      <p>Google Play · Deployed on Vercel · Open source on GitHub</p>
+    </div>
+  </footer>
+
+  <!-- Command Palette Modal (⌘K) -->
+  <div id="cmdModal" class="hidden fixed inset-0 z-[100] bg-slate-950/75 backdrop-blur-sm p-4 sm:p-6 flex items-start justify-center pt-16 sm:pt-24" role="dialog" aria-modal="true" aria-label="Command Palette">
+    <div class="w-full max-w-lg rounded-2xl bg-slate-900 border border-slate-700/80 shadow-2xl overflow-hidden">
+      <div class="flex items-center gap-3 px-4 py-3.5 border-b border-slate-800">
+        <svg class="w-4 h-4 text-indigo-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/>
+        </svg>
+        <input id="cmdInput" type="text" placeholder="Jump to project, section, or action..."
+               class="w-full bg-transparent text-sm text-white placeholder-slate-500 focus:outline-none" />
+        <button id="closeCmdBtn" type="button" class="font-mono text-[11px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 hover:text-white">ESC</button>
+      </div>
+      <div id="cmdResults" class="max-h-80 overflow-y-auto p-2 space-y-1"></div>
+    </div>
+  </div>
+
+  <!-- Project Detail Modal -->
+  <div id="detailModal" class="hidden fixed inset-0 z-[100] bg-slate-950/75 backdrop-blur-sm p-4 sm:p-6 flex items-center justify-center" role="dialog" aria-modal="true" aria-label="Project Details">
+    <div class="w-full max-w-lg rounded-3xl bg-slate-900 border border-slate-700/80 shadow-2xl p-6 sm:p-7 relative">
+      <button id="closeDetailBtn" type="button" class="absolute top-5 right-5 text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-white/5" aria-label="Close modal">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <div id="detailBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-[110] translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-slate-900 border border-indigo-500/40 text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-xl flex items-center gap-2.5">
+    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+    <span id="toastMsg">Copied to clipboard</span>
+  </div>
+
+  <script>
+    (function () {
+      const PROJECTS = [
+        {
+          id: 'koto-chat',
+          name: 'KŌTO',
+          badge: 'Play Store · New',
+          badgeStyle: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30',
+          featured: true,
+          categories: ['playstore', 'ai-mobile'],
+          description: 'Art-crafted minimalist hangout chat app built for one-handed Android ergonomics. Features kinetic text send tones (Normal, Slam, Whisper, Resonate), haptic touch auras, synced ambient room soundtracks, and month-wise Time Chapters instead of infinite scroll.',
+          tags: ['Android', 'React', 'Web Audio', 'Chat'],
+          primaryLabel: 'Live on PlayStore',
+          primaryUrl: 'https://play.google.com/store/apps/details?id=com.aistudio.kotochat.xkvqmr',
+          primaryType: 'playstore',
+          codeUrl: null
+        },
+        {
+          id: 'coloring-book',
+          name: 'Coloring Book',
+          badge: 'Play Store',
+          badgeStyle: 'bg-indigo-500/15 text-indigo-300 border-indigo-400/30',
+          featured: false,
+          categories: ['playstore', 'games'],
+          description: 'Designed especially for toddlers, preschoolers, and young children, this delightful coloring game offers a joyful, calming, and educational space to paint, draw, and explore vibrant colors.',
+          tags: ['Flutter', 'Kotlin', 'React'],
+          primaryLabel: 'Live on PlayStore',
+          primaryUrl: 'https://play.google.com/store/apps/details?id=com.aistudio.coloringbook.qvxjkw',
+          primaryType: 'playstore',
+          codeUrl: 'https://github.com/dhavalrajput2004/coloring-app'
+        },
+        {
+          id: 'shufflepop',
+          name: 'ShufflePop',
+          badge: 'Play Store',
+          badgeStyle: 'bg-indigo-500/15 text-indigo-300 border-indigo-400/30',
+          featured: false,
+          categories: ['playstore', 'games'],
+          description: 'Match cards by color, number, or symbol and race to empty your hand. Change the flow with Skip and Reverse cards, make an opponent draw extra cards, or choose the next color with a Wild.',
+          tags: ['Flutter', 'Java', 'React'],
+          primaryLabel: 'Live on PlayStore',
+          primaryUrl: 'https://play.google.com/store/apps/details?id=com.dhavalrajput.shufflepop',
+          primaryType: 'playstore',
+          codeUrl: 'https://github.com/dhavalrajput2004/shufflepop-android'
+        },
+        {
+          id: 'notes-app',
+          name: 'Notes App',
+          badge: 'Live Demo',
+          badgeStyle: 'bg-cyan-500/15 text-cyan-300 border-cyan-400/30',
+          featured: false,
+          categories: ['web'],
+          description: 'Clean and fast notes app built with Vue 3 + Vite. Create, edit, and organize your notes with a modern UI.',
+          tags: ['Vue 3', 'Vite'],
+          primaryLabel: 'Live Demo',
+          primaryUrl: 'https://notes-app-fawn-eta.vercel.app',
+          primaryType: 'web',
+          codeUrl: 'https://github.com/dhavalrajput2004/notes-app'
+        },
+        {
+          id: 'luxestone',
+          name: 'Luxestone',
+          badge: 'Live Demo',
+          badgeStyle: 'bg-cyan-500/15 text-cyan-300 border-cyan-400/30',
+          featured: false,
+          categories: ['web'],
+          description: 'Premium marble website landing page. Elegant design showcasing luxury stone products with smooth interactions.',
+          tags: ['TypeScript', 'Vite', 'React'],
+          primaryLabel: 'Live Demo',
+          primaryUrl: 'https://venkateshmarble.vercel.app/',
+          primaryType: 'web',
+          codeUrl: 'https://github.com/dhavalrajput2004/luxestone'
+        },
+        {
+          id: 'queueflow',
+          name: 'QueueFlow',
+          badge: 'Mobile',
+          badgeStyle: 'bg-violet-500/15 text-violet-300 border-violet-400/30',
+          featured: false,
+          categories: ['ai-mobile'],
+          description: 'Real-time patient queue management app. Find live queue status, book appointments, and manage tokens for smoother clinic visits.',
+          tags: ['Mobile', 'Realtime', 'Tokens'],
+          primaryLabel: null,
+          primaryUrl: null,
+          primaryType: null,
+          codeUrl: 'https://github.com/dhavalrajput2004/QueueFlow-mobile-app'
+        },
+        {
+          id: 'nifty-hubble',
+          name: 'Nifty Hubble',
+          badge: 'Live Demo',
+          badgeStyle: 'bg-cyan-500/15 text-cyan-300 border-cyan-400/30',
+          featured: false,
+          categories: ['web', 'games'],
+          description: 'Fun cricket game with interactive gameplay. Hit sixes, chase targets, and enjoy classic cricket action in the browser.',
+          tags: ['JavaScript', 'HTML5', 'Game'],
+          primaryLabel: 'Live Demo',
+          primaryUrl: 'https://nifty-hubble-alpha.vercel.app',
+          primaryType: 'web',
+          codeUrl: 'https://github.com/dhavalrajput2004/nifty-hubble'
+        },
+        {
+          id: 'aura-os',
+          name: 'Aura-OS',
+          badge: 'AI',
+          badgeStyle: 'bg-fuchsia-500/15 text-fuchsia-300 border-fuchsia-400/30',
+          featured: false,
+          categories: ['ai-mobile'],
+          description: 'AI chat agent — conversational assistant with intelligent responses. Built for smooth, natural interactions.',
+          tags: ['AI', 'Chat'],
+          primaryLabel: null,
+          primaryUrl: null,
+          primaryType: null,
+          codeUrl: 'https://github.com/dhavalrajput2004/Aura-OS'
+        },
+        {
+          id: 'arcade-games',
+          name: 'Arcade Games',
+          badge: 'Live Demo',
+          badgeStyle: 'bg-cyan-500/15 text-cyan-300 border-cyan-400/30',
+          featured: false,
+          categories: ['web', 'games'],
+          description: 'Collection of classic arcade games in the browser. Retro vibes, simple controls, and endless fun.',
+          tags: ['JavaScript', 'HTML/CSS', 'Games'],
+          primaryLabel: 'Live Demo',
+          primaryUrl: 'https://arcade-games-ivory.vercel.app',
+          primaryType: 'web',
+          codeUrl: 'https://github.com/dhavalrajput2004/arcade-games'
+        },
+        {
+          id: 'snake-game',
+          name: 'Snake Game',
+          badge: 'Game',
+          badgeStyle: 'bg-amber-500/15 text-amber-300 border-amber-400/30',
+          featured: false,
+          categories: ['games'],
+          description: 'Classic Snake game recreated for the web. Smooth controls, score tracking, and that nostalgic feel.',
+          tags: ['JavaScript', 'Canvas'],
+          primaryLabel: null,
+          primaryUrl: null,
+          primaryType: null,
+          codeUrl: 'https://github.com/dhavalrajput2004/snake-game'
+        }
+      ];
+
+      // State
+      let activeFilter = 'all';
+      let searchQuery = '';
+      let motionEnabled = true;
+
+      // Icons
+      const ICON_EXTERNAL = '<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>';
+      const ICON_PLAY = '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 01-.61-.92V2.734a1 1 0 01.609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 010 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/></svg>';
+      const ICON_GITHUB = '<svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>';
+
+      // DOM elements
+      const projectsGrid = document.getElementById('projectsGrid');
+      const emptyState = document.getElementById('emptyState');
+      const projectCount = document.getElementById('projectCount');
+      const projectSearch = document.getElementById('projectSearch');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+      const stackMatrix = document.getElementById('stackMatrix');
+
+      // Update dynamic stats
+      document.getElementById('statTotal').textContent = PROJECTS.length;
+      document.getElementById('statPlayStore').textContent = PROJECTS.filter(p => p.primaryType === 'playstore').length;
+      document.getElementById('statVercel').textContent = PROJECTS.filter(p => p.primaryType === 'web').length;
+
+      // Toast helper
+      let toastTimer = null;
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        document.getElementById('toastMsg').textContent = msg;
+        toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+        }, 2600);
+      }
+
+      // Copy helper with fallback
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+      function fallbackCopy(text, successMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); showToast(successMsg); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      // Render Projects
+      function renderProjects() {
+        const q = searchQuery.trim().toLowerCase();
+        const filtered = PROJECTS.filter(p => {
+          const matchesCat = activeFilter === 'all' || p.categories.includes(activeFilter);
+          if (!matchesCat) return false;
+          if (!q) return true;
+          return (
+            p.name.toLowerCase().includes(q) ||
+            p.description.toLowerCase().includes(q) ||
+            p.tags.some(t => t.toLowerCase().includes(q)) ||
+            p.badge.toLowerCase().includes(q)
+          );
+        });
+
+        projectCount.textContent = `Showing ${filtered.length} of ${PROJECTS.length}`;
+        clearSearchBtn.classList.toggle('hidden', !q);
+
+        if (filtered.length === 0) {
+          projectsGrid.innerHTML = '';
+          emptyState.classList.remove('hidden');
+          return;
+        }
+        emptyState.classList.add('hidden');
+
+        projectsGrid.innerHTML = filtered.map(p => {
+          const isFeaturedCard = p.featured && activeFilter === 'all' && !q;
+          const spanClass = isFeaturedCard ? 'sm:col-span-2 featured-koto-card' : '';
+          const primaryBtn = p.primaryUrl
+            ? `<a href="${p.primaryUrl}" target="_blank" rel="noopener noreferrer"
+                 class="btn-nextgen text-white text-xs sm:text-sm font-medium px-4 py-2 rounded-xl inline-flex items-center gap-1.5">
+                 ${p.primaryType === 'playstore' ? ICON_PLAY : ICON_EXTERNAL}
+                 ${p.primaryLabel}
+               </a>`
+            : '';
+
+          const codeBtn = p.codeUrl
+            ? `<a href="${p.codeUrl}" target="_blank" rel="noopener noreferrer"
+                 class="${p.primaryUrl ? 'btn-ghost text-slate-200' : 'btn-nextgen text-white'} text-xs sm:text-sm font-medium px-4 py-2 rounded-xl inline-flex items-center gap-1.5">
+                 ${ICON_GITHUB}
+                 Code
+               </a>`
+            : '';
+
+          return `
+            <article class="spotlight-card ${spanClass} rounded-2xl p-6 flex flex-col justify-between" data-project-id="${p.id}">
+              <div>
+                <div class="flex items-start justify-between gap-3 mb-3">
+                  <div class="flex items-center gap-2.5">
+                    <h3 class="font-display text-lg sm:text-xl font-bold text-white tracking-tight">${p.name}</h3>
+                    ${p.featured ? '<span class="hidden sm:inline-block font-mono text-[10px] uppercase tracking-wider text-cyan-300 bg-cyan-500/10 border border-cyan-400/25 px-2 py-0.5 rounded-full">Featured</span>' : ''}
+                  </div>
+                  <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full border whitespace-nowrap ${p.badgeStyle}">${p.badge}</span>
+                </div>
+                <p class="text-slate-400 text-sm leading-relaxed ${isFeaturedCard ? 'max-w-3xl' : ''}">
+                  ${p.description}
+                </p>
+                <div class="flex flex-wrap gap-1.5 mt-4 mb-6">
+                  ${p.tags.map(t => `<button type="button" data-tag-filter="${t}" class="tag-filter-btn text-[11px] font-mono text-slate-300 bg-slate-800/80 hover:bg-indigo-500/20 hover:text-indigo-200 border border-slate-700/70 px-2.5 py-0.5 rounded-lg transition-colors">${t}</button>`).join('')}
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-800/60">
+                <div class="flex flex-wrap gap-2.5">
+                  ${primaryBtn}
+                  ${codeBtn}
+                </div>
+                <button type="button" data-inspect-id="${p.id}" class="inspect-btn text-xs font-mono text-slate-400 hover:text-indigo-300 transition-colors px-2 py-1 rounded-lg hover:bg-white/5">
+                  Details →
+                </button>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        bindSpotlightCards();
+      }
+
+      // Spotlight mouse tracking
+      function bindSpotlightCards() {
+        document.querySelectorAll('.spotlight-card').forEach(card => {
+          if (card.dataset.spotlightBound) return;
+          card.dataset.spotlightBound = '1';
+          card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+            card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+          });
+        });
+      }
+
+      // Build Interactive Stack Matrix from unique tags
+      const uniqueTags = Array.from(new Set(PROJECTS.flatMap(p => p.tags)));
+      stackMatrix.innerHTML = uniqueTags.map(tag => `
+        <button type="button" data-stack-tag="${tag}"
+                class="stack-tag-btn font-mono text-xs px-3 py-1.5 rounded-xl bg-slate-900/90 text-slate-300 border border-slate-800 hover:border-indigo-400/50 hover:text-white hover:bg-indigo-500/15 transition-all">
+          ${tag}
+        </button>
+      `).join('');
+
+      stackMatrix.addEventListener('click', (e) => {
+        const btn = e.target.closest('.stack-tag-btn');
+        if (!btn) return;
+        const tag = btn.dataset.stackTag;
+        activeFilter = 'all';
+        updateFilterPills();
+        searchQuery = tag;
+        projectSearch.value = tag;
+        renderProjects();
+        document.getElementById('projects').scrollIntoView({ behavior: 'smooth' });
+        showToast(`Filtered projects by "${tag}"`);
+      });
+
+      // Delegated events inside projectsGrid
+      projectsGrid.addEventListener('click', (e) => {
+        const tagBtn = e.target.closest('.tag-filter-btn');
+        if (tagBtn) {
+          const tag = tagBtn.dataset.tagFilter;
+          searchQuery = tag;
+          projectSearch.value = tag;
+          activeFilter = 'all';
+          updateFilterPills();
+          renderProjects();
+          return;
+        }
+        const inspectBtn = e.target.closest('.inspect-btn');
+        if (inspectBtn) {
+          openProjectDetail(inspectBtn.dataset.inspectId);
+        }
+      });
+
+      // Filter pills
+      function updateFilterPills() {
+        document.querySelectorAll('.filter-pill').forEach(btn => {
+          const isActive = btn.dataset.filter === activeFilter;
+          btn.className = isActive
+            ? 'filter-pill px-3.5 py-1.5 rounded-xl text-xs font-medium bg-indigo-500/20 text-indigo-200 border border-indigo-400/40 transition-all'
+            : 'filter-pill px-3.5 py-1.5 rounded-xl text-xs font-medium bg-slate-900/70 text-slate-400 border border-slate-800 hover:text-white transition-all';
+        });
+      }
+
+      document.getElementById('filterBar').addEventListener('click', (e) => {
+        const btn = e.target.closest('.filter-pill');
+        if (!btn) return;
+        activeFilter = btn.dataset.filter;
+        updateFilterPills();
+        renderProjects();
+      });
+
+      projectSearch.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderProjects();
+      });
+
+      clearSearchBtn.addEventListener('click', () => {
+        searchQuery = '';
+        projectSearch.value = '';
+        renderProjects();
+        projectSearch.focus();
+      });
+
+      document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+        activeFilter = 'all';
+        searchQuery = '';
+        projectSearch.value = '';
+        updateFilterPills();
+        renderProjects();
+      });
+
+      // KOTO Interactive Tone Preview
+      const toneStyles = {
+        Normal: {
+          text: '"Meet at 7? Bring the good playlist."',
+          cls: 'text-sm sm:text-base text-slate-100 font-medium transition-all duration-300'
+        },
+        Slam: {
+          text: '"WE JUST SHIPPED KŌTO ON PLAY STORE!"',
+          cls: 'text-base sm:text-lg text-white font-display font-bold tracking-tight anim-slam'
+        },
+        Whisper: {
+          text: '"psst... check out the Time Chapters view"',
+          cls: 'text-xs sm:text-sm text-slate-400 italic tracking-wide opacity-80 transition-all duration-500'
+        },
+        Resonate: {
+          text: '"Listening to Midnight Ink ambient room..."',
+          cls: 'text-sm sm:text-base gradient-text font-semibold tracking-wide transition-all duration-300'
+        }
+      };
+
+      document.getElementById('kotoToneButtons').addEventListener('click', (e) => {
+        const btn = e.target.closest('.koto-tone-btn');
+        if (!btn) return;
+        const tone = btn.dataset.tone;
+        const msgEl = document.getElementById('kotoPreviewMsg');
+        document.getElementById('kotoToneStatus').textContent = tone;
+
+        msgEl.className = '';
+        void msgEl.offsetWidth;
+        msgEl.textContent = toneStyles[tone].text;
+        msgEl.className = toneStyles[tone].cls;
+
+        document.querySelectorAll('.koto-tone-btn').forEach(b => {
+          const active = b.dataset.tone === tone;
+          b.className = active
+            ? 'koto-tone-btn px-2 py-1.5 rounded-lg text-xs font-medium bg-indigo-500/20 text-indigo-200 border border-indigo-400/40 transition-all'
+            : 'koto-tone-btn px-2 py-1.5 rounded-lg text-xs font-medium bg-slate-800/70 text-slate-400 border border-slate-700/70 hover:text-white transition-all';
+        });
+      });
+
+      // Project Detail Modal
+      const detailModal = document.getElementById('detailModal');
+      const detailBody = document.getElementById('detailBody');
+
+      function openProjectDetail(id) {
+        const p = PROJECTS.find(x => x.id === id);
+        if (!p) return;
+        detailBody.innerHTML = `
+          <span class="inline-block text-[11px] font-medium px-2.5 py-0.5 rounded-full border mb-3 ${p.badgeStyle}">${p.badge}</span>
+          <h3 class="font-display text-2xl font-bold text-white mb-2">${p.name}</h3>
+          <p class="text-slate-300 text-sm leading-relaxed mb-5">${p.description}</p>
+          <div class="mb-6">
+            <div class="text-[11px] font-mono uppercase tracking-wider text-slate-500 mb-2">Tech Stack</div>
+            <div class="flex flex-wrap gap-2">
+              ${p.tags.map(t => `<span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-slate-800 text-indigo-200 border border-slate-700">${t}</span>`).join('')}
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            ${p.primaryUrl ? `<a href="${p.primaryUrl}" target="_blank" rel="noopener noreferrer" class="btn-nextgen text-white text-sm font-medium px-5 py-2.5 rounded-xl inline-flex items-center gap-2">${p.primaryType === 'playstore' ? ICON_PLAY : ICON_EXTERNAL} ${p.primaryLabel}</a>` : ''}
+            ${p.codeUrl ? `<a href="${p.codeUrl}" target="_blank" rel="noopener noreferrer" class="btn-ghost text-slate-200 text-sm font-medium px-5 py-2.5 rounded-xl inline-flex items-center gap-2">${ICON_GITHUB} View Source</a>` : ''}
+          </div>
+        `;
+        detailModal.classList.remove('hidden');
+      }
+
+      function closeDetailModal() {
+        detailModal.classList.add('hidden');
+      }
+      document.getElementById('closeDetailBtn').addEventListener('click', closeDetailModal);
+      detailModal.addEventListener('click', (e) => {
+        if (e.target === detailModal) closeDetailModal();
+      });
+
+      // Command Palette
+      const cmdModal = document.getElementById('cmdModal');
+      const cmdInput = document.getElementById('cmdInput');
+      const cmdResults = document.getElementById('cmdResults');
+
+      const COMMANDS = [
+        { title: 'Open KŌTO on Google Play', subtitle: 'Featured Android Chat App', action: () => window.open('https://play.google.com/store/apps/details?id=com.aistudio.kotochat.xkvqmr', '_blank', 'noopener') },
+        { title: 'Jump to Projects', subtitle: 'Browse all 10 shipped apps', action: () => document.getElementById('projects').scrollIntoView({ behavior: 'smooth' }) },
+        { title: 'Jump to About & Stack', subtitle: 'Tech stack & philosophy', action: () => document.getElementById('about').scrollIntoView({ behavior: 'smooth' }) },
+        { title: 'Jump to Interactive Terminal', subtitle: 'Run shell commands', action: () => { document.getElementById('terminal').scrollIntoView({ behavior: 'smooth' }); document.getElementById('termInput').focus(); } },
+        { title: 'Copy Email Address', subtitle: 'dhavalrajput2004@gmail.com', action: () => copyText('dhavalrajput2004@gmail.com', 'Email copied to clipboard!') },
+        { title: 'Open GitHub Profile', subtitle: 'github.com/dhavalrajput2004', action: () => window.open('https://github.com/dhavalrajput2004', '_blank', 'noopener') },
+        ...PROJECTS.map(p => ({
+          title: `Inspect: ${p.name}`,
+          subtitle: `${p.badge} · ${p.tags.join(', ')}`,
+          action: () => openProjectDetail(p.id)
+        }))
+      ];
+
+      function renderCommands(filter = '') {
+        const q = filter.trim().toLowerCase();
+        const matches = COMMANDS.filter(c => c.title.toLowerCase().includes(q) || c.subtitle.toLowerCase().includes(q));
+        if (!matches.length) {
+          cmdResults.innerHTML = '<div class="px-3 py-6 text-center text-xs text-slate-500">No commands found</div>';
+          return;
+        }
+        cmdResults.innerHTML = matches.map((c, idx) => `
+          <button type="button" data-cmd-idx="${idx}" class="cmd-item w-full text-left px-3 py-2.5 rounded-xl hover:bg-indigo-500/15 flex items-center justify-between gap-3 transition-colors group">
+            <div>
+              <div class="text-sm font-medium text-slate-200 group-hover:text-white">${c.title}</div>
+              <div class="text-xs text-slate-500">${c.subtitle}</div>
+            </div>
+            <span class="font-mono text-[10px] text-slate-500 group-hover:text-indigo-300">↵</span>
+          </button>
+        `).join('');
+
+        cmdResults.querySelectorAll('.cmd-item').forEach((btn, i) => {
+          btn.addEventListener('click', () => {
+            closeCmdModal();
+            matches[i].action();
+          });
+        });
+      }
+
+      function openCmdModal() {
+        cmdModal.classList.remove('hidden');
+        cmdInput.value = '';
+        renderCommands('');
+        setTimeout(() => cmdInput.focus(), 20);
+      }
+
+      function closeCmdModal() {
+        cmdModal.classList.add('hidden');
+      }
+
+      document.getElementById('openCmdBtn').addEventListener('click', openCmdModal);
+      document.getElementById('closeCmdBtn').addEventListener('click', closeCmdModal);
+      cmdModal.addEventListener('click', (e) => { if (e.target === cmdModal) closeCmdModal(); });
+      cmdInput.addEventListener('input', (e) => renderCommands(e.target.value));
+
+      document.addEventListener('keydown', (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          cmdModal.classList.contains('hidden') ? openCmdModal() : closeCmdModal();
+        } else if (e.key === 'Escape') {
+          closeCmdModal();
+          closeDetailModal();
+        }
+      });
+
+      // Interactive Terminal
+      const termOutput = document.getElementById('termOutput');
+      const termInput = document.getElementById('termInput');
+
+      function appendTermLine(html) {
+        const div = document.createElement('div');
+        div.innerHTML = html;
+        termOutput.appendChild(div);
+        termOutput.scrollTop = termOutput.scrollHeight;
+      }
+
+      function runTermCommand(raw) {
+        const cmd = raw.trim().toLowerCase();
+        if (!cmd) return;
+        appendTermLine(`<span class="text-indigo-400">❯</span> <span class="text-white">${raw.replace(/</g, '&lt;')}</span>`);
+
+        if (cmd === 'clear') {
+          termOutput.innerHTML = '';
+          return;
+        }
+        if (cmd === 'help') {
+          appendTermLine('<span class="text-slate-300">Available commands: <span class="text-cyan-400">whoami</span>, <span class="text-cyan-400">koto</span>, <span class="text-cyan-400">apps</span>, <span class="text-cyan-400">stack</span>, <span class="text-cyan-400">contact</span>, <span class="text-cyan-400">clear</span></span>');
+        } else if (cmd === 'whoami') {
+          appendTermLine('<span class="text-emerald-300">Dhaval Rajput</span> — Builder of vibecoded Android apps, web demos, and open-source tools.');
+        } else if (cmd === 'koto') {
+          appendTermLine('<span class="text-emerald-300">KŌTO</span> — Minimalist hangout chat app with kinetic send tones, touch auras &amp; Time Chapters. <a href="https://play.google.com/store/apps/details?id=com.aistudio.kotochat.xkvqmr" target="_blank" rel="noopener noreferrer" class="underline text-cyan-400 hover:text-cyan-300">Open on Google Play ↗</a>');
+        } else if (cmd === 'apps') {
+          appendTermLine(`<span class="text-slate-300">Shipped (${PROJECTS.length}): ${PROJECTS.map(p => `<span class="text-indigo-300">${p.name}</span>`).join(' · ')}</span>`);
+        } else if (cmd === 'stack') {
+          appendTermLine(`<span class="text-slate-300">${uniqueTags.join(' / ')}</span>`);
+        } else if (cmd === 'contact') {
+          appendTermLine('Email: <span class="text-cyan-400">dhavalrajput2004@gmail.com</span> · GitHub: <a href="https://github.com/dhavalrajput2004" target="_blank" rel="noopener noreferrer" class="underline text-indigo-300">github.com/dhavalrajput2004</a>');
+        } else {
+          appendTermLine(`<span class="text-rose-400">command not found:</span> ${cmd}. Type <span class="text-cyan-400">help</span> for options.`);
+        }
+      }
+
+      document.getElementById('termForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        runTermCommand(termInput.value);
+        termInput.value = '';
+      });
+
+      document.querySelectorAll('.term-chip').forEach(btn => {
+        btn.addEventListener('click', () => runTermCommand(btn.dataset.cmd));
+      });
+
+      // Mobile menu
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      mobileMenuBtn.addEventListener('click', () => {
+        const isOpen = !mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden', isOpen);
+        mobileMenuBtn.setAttribute('aria-expanded', String(!isOpen));
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      // Copy Email button
+      document.getElementById('copyEmailBtn').addEventListener('click', () => {
+        copyText('dhavalrajput2004@gmail.com', 'dhavalrajput2004@gmail.com copied!');
+      });
+
+      // Background Neural Constellation Canvas
+      const canvas = document.getElementById('bgCanvas');
+      const ctx = canvas.getContext('2d');
+      let width = 0, height = 0, particles = [], rafId = null;
+      const mouse = { x: -9999, y: -9999 };
+
+      function initCanvas() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        const count = Math.min(55, Math.max(24, Math.floor((width * height) / 28000)));
+        particles = Array.from({ length: count }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: (Math.random() - 0.5) * 0.35,
+          r: Math.random() * 1.6 + 0.7
+        }));
+      }
+
+      function drawCanvas() {
+        ctx.clearRect(0, 0, width, height);
+        if (!motionEnabled) return;
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0 || p.x > width) p.vx *= -1;
+          if (p.y < 0 || p.y > height) p.vy *= -1;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(129, 140, 248, 0.45)';
+          ctx.fill();
+
+          for (let j = i + 1; j < particles.length; j++) {
+            const p2 = particles[j];
+            const dx = p.x - p2.x;
+            const dy = p.y - p2.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 135) {
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(p2.x, p2.y);
+              ctx.strokeStyle = `rgba(99, 102, 241, ${(1 - dist / 135) * 0.16})`;
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
+          }
+
+          const mdx = p.x - mouse.x;
+          const mdy = p.y - mouse.y;
+          const mdist = Math.hypot(mdx, mdy);
+          if (mdist < 160) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(mouse.x, mouse.y);
+            ctx.strokeStyle = `rgba(56, 189, 248, ${(1 - mdist / 160) * 0.28})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+        rafId = requestAnimationFrame(drawCanvas);
+      }
+
+      window.addEventListener('resize', initCanvas);
+      window.addEventListener('mousemove', (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+      });
+
+      document.getElementById('toggleMotionBtn').addEventListener('click', () => {
+        motionEnabled = !motionEnabled;
+        document.getElementById('motionLabel').textContent = motionEnabled ? 'FX: ON' : 'FX: OFF';
+        document.getElementById('motionDot').className = motionEnabled
+          ? 'w-2 h-2 rounded-full bg-cyan-400'
+          : 'w-2 h-2 rounded-full bg-slate-600';
+        if (rafId) cancelAnimationFrame(rafId);
+        if (motionEnabled) drawCanvas();
+        else ctx.clearRect(0, 0, width, height);
+      });
+
+      // Init
+      renderProjects();
+      bindSpotlightCards();
+      initCanvas();
+      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (prefersReduced) {
+        motionEnabled = false;
+        document.getElementById('motionLabel').textContent = 'FX: OFF';
+        document.getElementById('motionDot').className = 'w-2 h-2 rounded-full bg-slate-600';
+      } else {
+        drawCanvas();
+      }
+    })();
+  </script>
+</body>
+</html>
